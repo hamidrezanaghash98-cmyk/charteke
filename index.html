@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>چرتکه</title>
+<meta name="claude:search" content="چرتکه؛ برنامه حساب طلافروشی فارسی برای گوشی با ظاهر گرم و لاکچری و تاریخ شمسی. خرید و فروش با فاکتور شماره‌دار و چند قلم جنس، عکس کالا و فاکتور دست‌نویس، خروجی عکس و PDF، مشتری‌ها، موجودی و سود و زیان روزانه. مظنه را به گرم ۱۸ عیار تبدیل می‌کند.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#3b2606">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="چرتکه">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+<img id="lg" width="48" height="48" alt="" style="border-radius:10px">
+<div><b>چرتکه</b><small>حساب هوشمند طلافروشی</small></div>
+</header>
+<main>
+<div class="card">
+<div class="g2">
+<div><label>💰 گرم ۱۸ عیار (<span class="un"></span>)</label><input id="pg" inputmode="decimal"></div>
+<div><label>⚖️ مظنه (<span class="un"></span>)</label><input id="pm" inputmode="decimal"></div>
+<div><label>💵 دلار آمریکا (<span class="un"></span>)</label><input id="pu" inputmode="decimal"></div>
+<div><label>🪙 سکه امامی (<span class="un"></span>)</label><input id="pc" inputmode="decimal"></div>
+</div>
+<div style="margin-top:12px"><button id="upd" style="width:100%">🔄 قیمت لحظه‌ای</button></div>
+<div id="tmsg" class="mu" style="margin-top:8px"></div><div id="dbs" class="mu" style="margin-top:6px"></div>
+</div>
+<div class="gem">◆ ◇ ◆ ◇ ◆</div>
+<section id="t-b"></section>
+<section id="t-s" class="hid"></section>
+<section id="t-c" class="hid">
+<div class="card"><label>مشتری جدید</label><div class="row"><input id="cn" placeholder="نام مشتری"><button id="addC" style="flex:0 0 80px">افزودن</button></div></div>
+<div id="clist"></div><div id="cdet" class="hid"></div>
+</section>
+<section id="t-i" class="hid">
+<div class="card"><label>نام جنس</label><input id="in" placeholder="مثلاً گردنبند">
+<div class="row"><div><label>عیار (۰ تا ۲۴)</label><input id="ia" inputmode="decimal" value="18"></div><div><label>وزن (گرم)</label><input id="iw" inputmode="decimal"></div><div><label>تعداد</label><input id="iq" inputmode="numeric" value="1"></div></div>
+<label>تاریخ (شمسی)</label><input id="idt" inputmode="numeric" placeholder="1405/09/27"><label>عکس کالا (اختیاری)</label><input id="iimg" type="file" accept="image/*"><img id="iimp" class="pv hid">
+<label>نوع قیمت</label><select id="ict"><option value="m">پولی</option><option value="g">طلایی</option></select>
+<div id="icm"><label>مبنا</label><select id="icb"><option value="g">فی گرم ۱۸ عیار</option><option value="m">مظنه</option></select><label>قیمت (<span class="un"></span>) · خالی = قیمت امروز</label><input id="ic" inputmode="decimal"></div>
+<div id="icg" class="hid"><label>طلای پرداخت‌شده (گرم ۱۸ عیار)</label><input id="icw" inputmode="decimal"></div>
+<div style="margin-top:12px"><button id="addI" style="width:100%">افزودن به موجودی</button></div></div>
+<div class="card" id="ilist"></div>
+</section>
+<section id="t-v" class="hid">
+<div class="ban">🧾 همه‌ی فاکتورها</div>
+<div class="card"><div class="row"><button id="vnb">➕ خرید جدید</button><button id="vns">➕ فروش جدید</button></div>
+<div class="row" style="margin-top:10px"><select id="vf"><option value="">همه</option><option value="b">فقط خرید</option><option value="s">فقط فروش</option></select><input id="vq" placeholder="🔍 شماره، مشتری، کالا"></div>
+<label>نوع خروجی چاپ</label><select class="pmode"><option value="p">ساده (فقط اطلاعات فاکتور)</option><option value="f">با سربرگ و لوگوی چرتکه</option></select>
+<div id="vsum" class="mu" style="margin-top:8px"></div></div>
+<div class="card" id="vlist"></div>
+</section>
+<section id="t-m" class="hid">
+<div class="ban">🧮 ماشین‌حساب طلا</div>
+<div class="card"><b>⚖️ تبدیل عیار</b>
+<div class="row"><div><label>وزن (گرم)</label><input id="m1w" inputmode="decimal"></div><div><label>واحد عیار</label><select id="m1u"><option value="m">هزارم (مثل ۷۵۰)</option><option value="k">کاراتی (۰ تا ۲۴)</option></select></div></div>
+<div class="row"><div><label>عیار مبدأ</label><input id="m1a" inputmode="decimal" value="750"></div><div><label>عیار مقصد</label><input id="m1b" inputmode="decimal" value="999"></div></div>
+<div class="res" id="m1r" style="margin-top:8px"></div></div>
+<div class="card"><b>📈 مظنه و گرم ۱۸ عیار</b>
+<div class="row"><div><label>مظنه (ریال)</label><input id="m2m" inputmode="decimal" data-g="1"></div><div><label>قیمت هر گرم ۱۸ (ریال)</label><input id="m2g" inputmode="decimal" data-g="1"></div></div>
+<div class="res" id="m2r" style="margin-top:8px"></div></div>
+<div class="card"><b>💰 قیمت هر گرم در عیارهای مختلف</b>
+<div class="row"><div><label>قیمت هر گرم ۱۸ (ریال)</label><input id="m3p" inputmode="decimal" data-g="1"></div><div><label>عیار دلخواه</label><input id="m3k" inputmode="decimal"></div></div>
+<div class="res" id="m3r" style="margin-top:8px"></div></div>
+<div class="card"><b>📏 تبدیل واحد وزن</b>
+<div class="row"><div><label>مقدار</label><input id="m4v" inputmode="decimal"></div><div><label>واحد</label><select id="m4u"><option value="g">گرم</option><option value="m">مثقال</option><option value="n">نخود</option><option value="o">اونس تروی</option></select></div></div>
+<div class="res" id="m4r" style="margin-top:8px"></div></div>
+<div class="card"><b>🔄 مبلغ و طلا</b>
+<label>قیمت هر گرم ۱۸ (ریال) · خالی = قیمت بالای صفحه</label><input id="m5p" inputmode="decimal" data-g="1">
+<div class="row"><div><label>مبلغ (ریال)</label><input id="m5a" inputmode="decimal" data-g="1"></div><div><label>گرم ۱۸ عیار</label><input id="m5g" inputmode="decimal"></div></div>
+<div class="res" id="m5r" style="margin-top:8px"></div></div>
+<div class="card"><b>🌍 اونس جهانی به قیمت گرم</b>
+<div class="row"><div><label>اونس (دلار)</label><input id="m6o" inputmode="decimal"></div><div><label>نرخ دلار (ریال)</label><input id="m6r" inputmode="decimal" data-g="1"></div></div>
+<div class="res" id="m6x" style="margin-top:8px"></div></div>
+</section>
+<section id="t-a" class="hid">
+<div class="ban">🗂 آرشیو کارها</div>
+<div class="card"><label>نام کار</label><input id="an" placeholder="مثلاً انگشتر مدل ...">
+<label>عکس‌ها (می‌توانی چند عکس انتخاب کنی)</label><input id="aimg" type="file" accept="image/*" multiple><div id="aimps" class="thumbs"></div>
+<label>عیار (۰ تا ۲۴)</label><input id="ak" inputmode="decimal" value="18">
+<label>اجرت</label><div class="row"><input id="aoj" inputmode="decimal" value="0"><select id="aojm"><option value="p">درصد %</option><option value="t">مبلغ ثابت (ریال)</option></select></div>
+<label>وزن</label><select id="awm"><option value="f">وزن ثابت</option><option value="r">محدوده وزنی</option></select>
+<div id="awf"><label>وزن ثابت (گرم)</label><input id="aw" inputmode="decimal"></div>
+<div id="awr" class="hid"><div class="row"><div><label>از (گرم)</label><input id="aw1" inputmode="decimal"></div><div><label>تا (گرم)</label><input id="aw2" inputmode="decimal"></div></div></div>
+<label>توضیحات</label><input id="ads">
+<div class="row" style="margin-top:12px"><button id="addA">افزودن به آرشیو</button><button class="sec hid" id="cnA">لغو ویرایش</button></div></div>
+<div class="card"><input id="aq" placeholder="🔍 جستجو در آرشیو"><div id="alist" style="margin-top:8px"></div></div>
+</section>
+<section id="t-p" class="hid"><div class="card"><label>تاریخ گزارش</label><input id="pd" inputmode="numeric" placeholder="1405/09/27"></div><div class="card res" id="pro"></div><div class="card" id="hist"></div></section>
+<div class="card mu">اطلاعات فقط روی همین مرورگر ذخیره می‌شود؛ گاهی پشتیبان بگیر.
+<div class="row" style="margin-top:10px"><button class="sec" id="bk">پشتیبان‌گیری</button><button class="sec" id="rs">بازیابی</button></div>
+<input type="file" id="rf" accept=".json" class="hid"></div>
+<datalist id="invnames"></datalist>
+</main>
+<nav>
+<button data-t="b" class="on"><span>💍</span>خرید</button><button data-t="s"><span>💎</span>فروش</button><button data-t="v"><span>🧾</span>فاکتورها</button><button data-t="c"><span>👑</span>مشتری‌ها</button><button data-t="i"><span>📿</span>موجودی</button><button data-t="p"><span>📈</span>سود</button><button data-t="a"><span>🗂</span>آرشیو</button><button data-t="m"><span>🧮</span>ماشین‌حساب</button>
+</nav>
+<script src="js/app.js"></script>
+</body>
+</html>
